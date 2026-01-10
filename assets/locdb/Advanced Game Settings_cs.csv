@@ -1,6 +1,6 @@
 ﻿ID,SourceText,TranslatedText
-1,Advanced Game Settings,Pokročilé nastavení hry
-2,,Rozšiřuje standardní herní režim Age of Empires 4 o nové možnosti a skutečně vám dává možnost přizpůsobit si nastavení zápasu (např. diplomace
+1,Advanced Game Settings[Fix Fatal Scar Error],Pokročilé nastavení hry[Oprava Fatal Scar Error]
+2,,[Oprava Fatal Scar Error – viz GitHub pro attribution
 3,,Pokročilé nastavení hry vám poskytuje řadu možností zápasů a výherních podmínek
 4,,Podmínky pro výhru
 5,,Zničení
@@ -90,7 +90,7 @@
 89,,Časovač divú světa 
 90,,Čas potřebný k uspěšné obraně divú světa
 91,,Div sveta poslední stání
-92,,Zničení hotového zázraku odstraní majitele
+92,,Destroying finished wonder will eliminate owner
 93,,Cena divu sveta
 94,,Škálujte náklady na zázrak na základě počtu hráčů. To definuje další množství všech zdrojů na hráče. Cena začíná na 3000 za každý zdroj.
 95,,0 za hráče
@@ -103,7 +103,7 @@
 102,,2000 za hráče
 103,,Nastavení hry
 104,,Tribut
-105,Players can send resources to allies,Hráči mohou posílat zdroje spojencům
+105,,Players can send resources to allies
 106,,Diplomacie
 107,,Hráči si mohou nastavit své vlastní aliance
 108,,Týmové vidění
@@ -143,7 +143,7 @@
 142,,Časovač skóre
 143,,Čas
 144,,Minimální populační kapacita
-145,,Mění počáteční kapacitu populace bez domů. Nepřekročí maximální kapacitu obyvatel.
+145,,Changes initial population capacity without houses. Will not exceed maximum population capacity.
 146,,Maximální populační kapacita
 147,,Mění maximální kapacitu populace. Vyžaduje domy
 148,,0
@@ -198,14 +198,14 @@
 197,,Počáteční král
 198,,Každý hráč začíná z králem blízko začátku
 199,,Zvonek
-200,,Obsahuje velikonoční vajíčko
+200,,Easter Egg
 201,,Předčasný trh
 202,,Umožňuje výstavbu trhu v době temna
 203,,Bombardování stromů
 204,,Umožňuje obléhacím zařízením a lodím s vlastností cíl zem ničit stromy
 205,,Rychlost simulace
 206,,Mění rychlost simulace hry. Tuto možnost nelze aktivovať ve hře pro více hráčů a bude zakázána.
-207,,Herní hodnotity
+207,,Game Rates
 208,,Vynásobí všechny následující rychlosti shromažďování
 209,,1-krát
 210,,2-krát
@@ -251,7 +251,7 @@
 250,,Deaktivuje stavbu doků v jakémkoli věku
 251,,Střední
 252,,Bojujte až do hořkého konce.
-253,,Převahu až do konce.
+253,,Prevail until the end.
 254,,Monarcha nepodléhá žádné pozemské autoritě
 255,,Král
 256,,Opevněný
@@ -284,7 +284,7 @@
 283,,Červené
 284,Yellow,Zlatá
 285,,Zelená
-286,,Tyrkysový
+286,,Turquoise
 287,,Nachový
 288,,Oranžový
 289,,Růžový
@@ -321,7 +321,7 @@
 320,,Nastavení soubouju
 321,,Verze modu:
 322,,Nomád AGS
-323,"Nomad is based on well known other nomad mod. This is based on Advanced Game Settings and due to that it provides diplomacy and few options that stays true to nomad nature.\n\nHelp, feedback, bug reports and contribution to mode can be done at:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings",Nomad je založen na dobře známém jiném nomádském modu. Toto je založeno na Pokročilých nastavení hry ako diplomacii a několik možností
+323,"Nomad is based on well known other nomad mod. This is based on Advanced Game Settings and due to that it provides diplomacy and few options that stays true to nomad nature.\n\nHelp, feedback, bug reports and contribution to mode can be done at:\nhttps://github.com/joshuasachtleben/AOE4-AdvancedGameSettings",Nomad je založen na dobře známém jiném nomádském modu. Toto je založeno na Pokročilých nastavení hry ako diplomacii a několik možností
 324,,Konstrukce div světa
 325,,Umožňuje konstrukci divu světa bez podmínky div světa nebo podmínky dobytí s vybraným dobytí divu světa.
 326,,Dvojí pracovníci
@@ -394,4 +394,4 @@
 393,,Nomádský turnaj AGS
 394,,Předkonfigurovaná verze Nomád pro The Nomadic Clash turnaj organizován MrMerlin.
 395,King of the Hill AGS,Král Kopce AGS
-396,"Provides quick way to play King of the Hill on any map.\n\nHelp, feedback, bug reports and contribution to mode can be done at:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings","Poskytuje rychlý způsob, jak hrát Král Kopce na jakékoli mapě.\n\nNápovědu, zpětnou vazbu, hlášení chyb a příspěvek k režimu lze provést na:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
+396,"Provides quick way to play King of the Hill on any map.\n\nHelp, feedback, bug reports and contribution to mode can be done at:\nhttps://github.com/joshuasachtleben/AOE4-AdvancedGameSettings","Poskytuje rychlý způsob, jak hrát Král Kopce na jakékoli mapě.\n\nNápovědu, zpětnou vazbu, hlášení chyb a příspěvek k režimu lze provést na:\nhttps://github.com/joshuasachtleben/AOE4-AdvancedGameSettings"
