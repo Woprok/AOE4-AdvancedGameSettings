@@ -1,0 +1,397 @@
+﻿ID,SourceText,TranslatedText
+1,,Erweiterte Spieleinstellungen
+2,,"Erweitert den Standard-Spielmodus von Age of Empires 4 um neue Optionen und gibt dir die Möglichkeit, die Match-Einstellungen wirklich individuell anzupassen.\n\nEnthält zusätzliche Siegbedingungen wie Punktewertung, die klassische Option „König des Hügels“, Wunder-Wettlauf und viele weitere Siegarten. Bietet neue Optionen wie unterschiedliche Startbedingungen (Nomade oder Befestigt) sowie viele weitere neue Optionen wie Waffenstillstand & Diplomatie, Zeitalterbeschränkungen, Handicap...\n\nHilfe, Feedback, Fehlerberichte und Beiträge zum Mod findest du hier: \nhttps://github.com/search?q=AOE4-AdvancedGameSettings\nCommunity-Übersetzungen:\n - Chinesisch\n - Tschechisch\n - Französisch\n - Deutsch"
+3,,"Erweiterte Spieleinstellungen bietet dir eine Vielzahl an Match-Optionen und Siegbedingungen, um dein Spiel individuell anzupassen und so zu spielen, wie du es möchtest.\n\nHilfe, Feedback, Fehlerberichte und Beiträge zum Mod findest du hier:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
+4,,Siegbedingungen
+5,,Auslöschung
+6,,"Zerstöre alle Gegner. Diese Option ist erforderlich, es sei denn, du möchtest, dass ein Spieler niemals eliminiert wird, selbst wenn er alles verliert."
+7,,Elimination
+8,,"Halte länger durch als alle deine Gegner. Wird diese Option deaktiviert, kann das Match nicht entschieden werden, wenn der letzte Gegner das Spiel verlässt."
+9,,Kapitulation
+10,,"Nicht aufgeben. Wird diese Option deaktiviert, kann das Match nicht entschieden werden, wenn der letzte Gegner aufgibt."
+11,,Eroberung
+12,,Erobere alle gegnerischen Ziele
+13,,Königsmord
+14,,Besiege alle gegnerischen Könige
+15,,Religion
+16,,Kontrolliere alle heiligen Stätten
+17,,Wunder
+18,,Baue das Wunder und verteidige es
+19,,Punkte
+20,,"Erziele die höchste Punktzahl, bevor die Zeit abläuft"
+21,,Spielbedingungen
+22,,Besiedlung
+23,,Anfängliche Besiedlung
+24,,Verstreut
+25,,Nomadisch
+26,,Sesshaft
+27,,Waffenstillstand
+28,,Friedensperiode
+29,,Deaktiviert
+30,,5 Minuten
+31,,10 Minuten
+32,,15 Minuten
+33,,20 Minuten
+34,,25 Minuten
+35,,30 Minuten
+36,,35 Minuten
+37,,40 Minuten
+38,,45 Minuten
+39,,50 Minuten
+40,,55 Minuten
+41,,60 Minuten
+42,,65 Minuten
+43,,70 Minuten
+44,,75 Minuten
+45,,80 Minuten
+46,,85 Minuten
+47,,90 Minuten
+48,,95 Minuten
+49,,100 Minuten
+50,,105 Minuten
+51,,110 Minuten
+52,,115 Minuten
+53,,120 Minuten
+54,,Team-Sieg
+55,,"Ermöglicht es Teams, ein Spiel zu gewinnen"
+56,,Jeder gegen jeden
+57,,Anfängliche Teams
+58,,Dynamische Teams
+59,,Team-Solidarität
+60,,"Wird ein Teammitglied besiegt, verliert das gesamte Team sofort das Spiel. Einer für alle. Alle für einen."
+61,,Sieg-Einstellungen
+62,,Hauptstadt-Eroberung
+63,,"Eroberung erfordert die Zerstörung des ersten Stadtzentrums, um einen Spieler zu eliminieren"
+64,,Wahrzeichen-Eroberung
+65,,"Eroberung erfordert die Zerstörung aller Zeitalter-Wahrzeichen, um einen Spieler zu eliminieren"
+66,,Stadtzentren-Eroberung
+67,,"Eroberung erfordert die Zerstörung aller zusätzlichen Stadtzentren, um einen Spieler zu eliminieren"
+68,,Bergfried-Eroberung
+69,,"Eroberung erfordert die Zerstörung aller Bergfriede, um einen Spieler zu eliminieren"
+70,,Wunder-Eroberung
+71,,"Eroberung erfordert die Zerstörung des Wunders, um einen Spieler zu eliminieren"
+72,,Religions-Timer
+73,,"Benötigte Zeit, um alle heiligen Stätten zu halten"
+74,,Sofort
+75,,1 Minute
+76,,2 Minuten
+77,,3 Minuten
+78,,4 Minuten
+79,,6 Minuten
+80,,7 Minuten
+81,,8 Minuten
+82,,9 Minuten
+83,,11 Minuten
+84,,12 Minuten
+85,,13 Minuten
+86,,14 Minuten
+87,,Fortsetzbarer Religions-Timer
+88,,"Der Timer läuft bei Rückeroberung ab dem Zeitpunkt weiter, an dem er unterbrochen wurde"
+89,,Wunder-Timer
+90,,"Benötigte Zeit, um das Wunder zu verteidigen"
+91,,Letztes Gefecht um das Wunder
+92,,Die Zerstörung eines fertiggestellten Wunders eliminiert dessen Besitzer
+93,,Wunder-Kostenskalierung
+94,,Skaliert die Kosten des Wunders basierend auf der Spieleranzahl. Dies legt die zusätzliche Menge aller Ressourcen pro Spieler fest. Der Preis beginnt bei 3000 je Ressource.
+95,,0 pro Spieler
+96,,250 pro Spieler
+97,,375 pro Spieler
+98,,500 pro Spieler
+99,,750 pro Spieler
+100,,1000 pro Spieler
+101,,1500 pro Spieler
+102,,2000 pro Spieler
+103,,Spieleinstellungen
+104,,Tribute
+105,,Spieler können Ressourcen an Verbündete senden
+106,,Diplomatie
+107,,Spieler können ihre eigenen Bündnisse festlegen
+108,,Team-Sicht
+109,,Geteilte Sicht zwischen Verbündeten
+110,,Keine
+111,,Erfordert Markt
+112,,Immer
+113,,Kartensicht
+114,,Anfängliche Sicht auf die Karte
+115,,Verdeckt
+116,,Erkundet
+117,,Aufgedeckt
+118,,Startzeitalter
+119,,Anfängliches Zeitalter für alle Spieler
+120,,Dunkles Zeitalter
+121,,Feudalzeit
+122,,Ritterzeit
+123,,Imperiale Zeit
+124,,Spätimperiale Zeit
+125,,Endzeitalter
+126,,Letztes Zeitalter für alle Spieler
+127,,Technologie-Zeitalter
+128,,Anfänglich erforschte Technologien für alle Spieler
+129,,Startressourcen
+130,,Startressourcen für alle Spieler
+131,,Normal
+132,,Hoch
+133,,Sehr hoch
+134,,Maximum
+135,,Nebel des Krieges bei Elimination aufdecken
+136,,Entfernt den Nebel des Krieges für eliminierte Spieler
+137,,Match-Einstellungen
+138,,Punktzahl anzeigen
+139,,"Spieler-Punktzahlen sind sichtbar, wenn angeheftete Spielerinformationen aktiviert sind"
+140,,Platzierung anzeigen
+141,,"Zeigt die aktuelle Einzelplatzierung in der Punkte-Rangliste an. Die Team-Punktzahl wird nur am Ende des Spiels ausgewertet, sofern Team-Sieg erlaubt ist. Die Siegbedingung „Punkte“ verwendet nicht dieselbe Metrik wie die Standard-Punktzahl."
+142,,Punkte-Timer
+143,,"Zeit, nach der die Punktzahl über das Spiel entscheidet"
+144,,Min. Bevölkerungskapazität
+145,,Ändert die anfängliche Bevölkerungskapazität ohne Häuser. Überschreitet nicht die maximale Bevölkerungskapazität.
+146,,Max. Bevölkerungskapazität
+147,,"Ändert die maximale Bevölkerungskapazität. Häuser sind erforderlich, um sie zu erreichen."
+148,,0
+149,,25
+150,,50
+151,,75
+152,,100
+153,,125
+154,,150
+155,,175
+156,,200
+157,,225
+158,,250
+159,,275
+160,,300
+161,,350
+162,,400
+163,,450
+164,,500
+165,,550
+166,,600
+167,,650
+168,,700
+169,,750
+170,,800
+171,,850
+172,,900
+173,,950
+174,,1000
+175,,10000
+176,,Startdorfbewohner
+177,,Ändert die anfängliche Anzahl an Dorfbewohnern für jeden Spieler
+178,,1
+179,,2
+180,,3
+181,,4
+182,,5
+183,,6
+184,,7
+185,,8
+186,,9
+187,,10
+188,,15
+189,,20
+190,,30
+191,,35
+192,,40
+193,,45
+194,,Start-Bergfried
+195,,Jeder Spieler startet mit einem Bergfried in der Nähe seines Startpunkts
+196,,Legacy-Einstellungen
+197,,Start-König
+198,,Jeder Spieler startet mit einem König in der Nähe seines Startpunkts
+199,,Ding
+200,,Easter Egg
+201,,Früher Markt
+202,,Erlaubt den Bau des Marktes im Dunklen Zeitalter
+203,,Baumbeschuss
+204,,"Erlaubt Belagerungswaffen und Schiffen mit Bodenzielen, Bäume zu zerstören"
+205,,Simulationsgeschwindigkeit
+206,,Ändert die Simulationsticks des Spiels. Diese Option kann im Mehrspielermodus nicht verwendet werden und wird deaktiviert.
+207,,Spielraten
+208,,"Multipliziert alle folgenden Werte mit dem gewählten Wert: Sammelraten, Baugeschwindigkeit, Reparaturrate und Produktionsgeschwindigkeit."
+209,,1x
+210,,2x
+211,,3x
+212,,4x
+213,,5x
+214,,6x
+215,,7x
+216,,8x
+217,,9x
+218,,10x
+219,,0.95x
+220,,0.90x
+221,,0.85x
+222,,0.80x
+223,,0.75x
+224,,20x
+225,,Stadtzentrum-Beschränkungen
+226,,Deaktiviert den Bau zusätzlicher Stadtzentren
+227,,Keine
+228,,Normal
+229,,Wahrzeichen
+230,,Beschütze deine Teamkollegen.
+231,,%1PLAYER_NAME% hat sich aus Solidarität mit seinem Teamkollegen ergeben
+232,,%1MINUTES_REMAINING% Minuten bis zum Ende des Waffenstillstands
+233,,"Der Waffenstillstand ist vorbei, bereite dich auf das Blutvergießen vor."
+234,,Beziehungen
+235,,Freundschaft
+236,,Neutralität
+237,,Feindseligkeit
+238,,Aktuelle Haltung
+239,,Werde freundlich gegenüber %1PLAYER_NAME%
+240,,Werde neutral gegenüber %1PLAYER_NAME%
+241,,Werde feindselig gegenüber %1PLAYER_NAME%
+242,,Verstreuter Start
+243,,Gestärkter König
+244,,Der König erhält zusätzliche Boni und Fähigkeiten
+245,,Team-Ausgleich
+246,,"Verliert ein Team einen Spieler, teilen sich die verbleibenden Mitglieder dessen Bevölkerungskapazität und Ressourcen. Dynamische Teams sind hiervon ausgeschlossen."
+247,,Bevölkerung
+248,,Bevölkerung & Ressourcen
+249,,Kein Hafen
+250,,"Deaktiviert den Bau von Häfen in jedem Zeitalter. Nicht empfohlen für Karten, auf denen Spieler nur durch Wasser getrennt sind."
+251,,Mittel
+252,,Kämpfe bis zum bitteren Ende.
+253,,Halte bis zum Ende durch.
+254,,Der Monarch untersteht keiner irdischen Autorität und leitet sein Herrschaftsrecht direkt vom Willen Gottes ab. Stell ihn einfach nicht infrage!
+255,,König
+256,,Befestigt
+257,,%1PLAYER_NAME% konnte nicht beschützt werden.
+258,,Alle anderen Teams sind zerfallen.
+259,,Vernichte alles.
+260,,KI-Übernahmen aktivieren
+261,,"Spieler, die das Spiel verlassen, werden durch eine KI ersetzt, anstatt eliminiert zu werden."
+262,,Du bist wahrhaftig ein König über alle.
+263,,Der König konnte nicht beschützt werden.
+264,,%1PLAYER_NAME% ermordet
+265,,Feind greift %1PLAYER_NAME%s König an
+266,,König wird angegriffen
+267,,"""%1PLAYER_NAME% erobert"""
+268,,Dein Imperium wurde erobert.
+269,,Alle Feinde erobert.
+270,,Überlebe und übertriff alle.
+271,,Dein Imperium wurde von der Geschichte vergessen.
+272,,Dein Imperium erstrahlt am hellsten.
+273,,%1PLAYER_NAME% wartet immer noch auf Godot.
+274,,%1PLAYER_NAME% konnte dem Glanz des Wunders nicht standhalten
+275,,Ein Wunder wird errichtet
+276,,Wahrzeichen zerstört
+277,,Das Wunder konnte nicht gehalten werden.
+278,,Spielereinstellungen
+279,,Farben erzwingen
+280,,"Legt die Farben für die Diplomatie fest. Aktualisiert automatisch die Farbe jedes Slots, sobald das Spiel eine widersprüchliche Änderung verursacht. Diese Option deaktiviert Teamfarben und macht sie nicht verfügbar."
+281,,"Wird von „Farben erzwingen“ verwendet, um festzulegen, welche Farbe für diesen Slot verwendet wird. Erfordert, dass „Farben erzwingen“ erlaubt ist."
+282,,Blau
+283,,Rot
+284,,Gelb
+285,,Grün
+286,,Türkis
+287,,Lila
+288,,Orange
+289,,Pink
+290,,Grau
+291,,Erzwungene Farbe für Slot 1
+292,,Erzwungene Farbe für Slot 2
+293,,Erzwungene Farbe für Slot 3
+294,,Erzwungene Farbe für Slot 4
+295,,Erzwungene Farbe für Slot 5
+296,,Erzwungene Farbe für Slot 6
+297,,Erzwungene Farbe für Slot 7
+298,,Erzwungene Farbe für Slot 8
+299,,Einheitenraten
+300,,Multipliziert die maximale Bewegungsgeschwindigkeit von Einheiten mit dem gewählten Wert.
+301,,1.05x
+302,,1.10x
+303,,1.15x
+304,,1.20x
+305,,1.25x
+306,,Noch 1 Minute bis zum Ende des Waffenstillstands
+307,,Bereite dich auf den Krieg vor.
+308,,Das sollte eigentlich nicht passieren.
+309,,Die Feder ist wahrlich die stärkste Waffe der Geschichte.
+310,,%1MINUTES_REMAINING% Minuten bis zum Spielende
+311,,Noch 1 Minute bis zum Spielende
+312,,Überlebe und übertriff alle. Rang %1RANK_POSITION%.
+313,,%1PLAYER_NAME% hat sich vor einem neuen Gott verneigt
+314,,1.50x
+315,,1.75x
+316,,Ziele umschalten
+317,,Wechselt zwischen dem Anzeigen der Ziele und dem vorübergehenden Ausblenden.
+318,,Erweiterte Spieleinstellungen
+319,,Feedback
+320,,Match-Einstellungen
+321,,Mod-Version:
+322,,Nomad AGS
+323,,"Nomad basiert auf einem bekannten anderen Nomaden-Mod. Dieser basiert auf den Erweiterten Spieleinstellungen und bietet daher Diplomatie sowie einige Optionen, die dem nomadischen Charakter treu bleiben.\n\nHilfe, Feedback, Fehlerberichte und Beiträge zum Mod findest du hier:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
+324,,Wunderbau
+325,,Ermöglicht den Bau eines Wunders ohne die Siegbedingung „Wunder“ oder die Siegbedingung „Eroberung“ mit ausgewählter Wunder-Eroberung.
+326,,Doppelte Arbeiter
+327,,"Halbiert die Kosten und Produktionszeit aller Wirtschaftseinheiten: Dorfbewohner, Händler, Fischerboot, für alle Spieler."
+328,,Handicap-Einstellungen
+329,,Handicap-Typ
+330,,"Sofern nicht deaktiviert, erhält jeder Spieler-Slot den für ihn festgelegten Bonuswert. Der Bonustyp ist entweder Wirtschaftlich, Militärisch oder Beides."
+331,,Beides
+332,,Militärisch
+333,,Wirtschaftlich
+334,,Handicap für Slot 1
+335,,"Legt den Bonuswert fest, den das Handicap dem Spieler auf diesem Slot in der Lobby gewährt."
+336,,10%
+337,,20%
+338,,30%
+339,,40%
+340,,50%
+341,,60%
+342,,70%
+343,,80%
+344,,90%
+345,,100%
+346,,150%
+347,,200%
+348,,250%
+349,,300%
+350,,Handicap für Slot 2
+351,,Handicap für Slot 3
+352,,Handicap für Slot 4
+353,,Handicap für Slot 5
+354,,Handicap für Slot 6
+355,,Handicap für Slot 7
+356,,Handicap für Slot 8
+357,,Schätze
+358,,Einige Schätze erscheinen zufällig verteilt auf der Karte.
+359,,Niedrig
+360,,"Erobere die Mehrheit der Stadtstaaten, um den Sieg zu sichern. Jeder Spieler startet mit wenigen Mönchen und muss Städte finden und einnehmen.\nDie Zivilisationswahl hat keine Auswirkung. Die Bevölkerung ist auf 150 begrenzt. Das Team, das 75% der Städte kontrolliert, gewinnt das Spiel.\n\nHilfe, Feedback, Fehlerberichte und Beiträge zum Mod findest du hier:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
+361,,Stadtstaat-Kriege
+362,,Kontrolliere die Mehrheit der Städte
+363,,Stadt %1NAMEORNUMBER% 
+364,,%1PLAYER_NAME% wurde assimiliert
+365,,Du näherst dich dem Kultursieg
+366,,Dein Team nähert sich dem Kultursieg
+367,,Der Feind nähert sich dem Kultursieg
+368,,Stadtstaat wird erobert
+369,,Verbündeter erobert Stadtstaat
+370,,Feind erobert Stadtstaat
+371,,Stadtstaat erobert
+372,,Verbündeter hat Stadtstaat erobert
+373,,Feind hat Stadtstaat erobert
+374,,Stadtstaat wird umkämpft
+375,,Verbündeter kämpft um Stadtstaat
+376,,Feind kämpft um Stadtstaat
+377,,Stadtstaat befreit
+378,,Verbündeter hat Stadtstaat befreit
+379,,Stadtstaat verloren
+380,,Stadtstaat wird befreit
+381,,Verbündeter befreit Stadtstaat
+382,,Feind befreit Stadtstaat
+383,,Team-Eroberung
+384,,"Spieler werden nur erobert, wenn alle eroberbaren Gebäude ihrer Teamkollegen zerstört sind. Funktioniert aufgrund der Funktionsweise von Beziehungen nicht mit Diplomatie-Teams."
+385,,Späher erscheinen lassen (Verstreut)
+386,,"Lässt zusätzlich zu den Dorfbewohnern einen Späher erscheinen, wenn der Start „Verstreute Besiedlung“ ausgewählt ist."
+387,,Religiöse einzelne zentrale Stätte
+388,,"Ersetzt alle vom Kartengenerator erzeugten heiligen Stätten durch eine einzelne Stätte, die möglichst nah am Kartenzentrum platziert wird."
+389,,Zusätzliche Hauskapazität
+390,,Zusätzliche Bevölkerungskapazität für Häuser.
+391,,Turnier-Balance
+392,,Die vollständige Liste der Änderungen findest du im offiziellen GitHub-Repository.
+393,,Nomad Tournament AGS
+394,,"Vorkonfigurierte Version von Nomad für The Nomadic Clash, organisiert von MrMerlin."
+395,,King of the Hill AGS
+396,,"Bietet eine schnelle Möglichkeit, King of the Hill auf jeder Karte zu spielen.\n\nHilfe, Feedback, Fehlerberichte und Beiträge zum Mod findest du hier:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
