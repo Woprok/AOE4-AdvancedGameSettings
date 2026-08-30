@@ -28,6 +28,11 @@
 			<EngineName i:nil="true" />
 			<Name>fr</Name>
 		</Locale>
+		<Locale>
+			<DisplayName>Deutsch</DisplayName>
+			<EngineName i:nil="true" />
+			<Name>de</Name>
+		</Locale>
 	</Locales>
 	<Pipelines />
 	<Scans />
