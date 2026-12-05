@@ -1,0 +1,115 @@
+---------------------------------------------------------------------------------------------------
+-- Description:
+-- Allied victory countdown.
+-- When every surviving player is mutually allied, the match does not end immediately.
+-- Instead a countdown starts. If anyone declares war before it finishes, the countdown is
+-- cancelled and the match continues. Otherwise all surviving allies share the victory.
+--
+-- This is what lets a group of friends beat the AI together and then turn on each other.
+---------------------------------------------------------------------------------------------------
+
+AGS_ALLIED_VICTORY_MODULE = "AGS_AlliedVictory"
+-- Length of the countdown in seconds.
+AGS_ALLIED_VICTORY_DURATION = 60
+-- Seconds remaining at which a reminder is shown (the start is always announced).
+AGS_ALLIED_VICTORY_WARNINGS = { 30, 10 }
+-- Loc strings: "All remaining players are allied. Shared victory in %1SECONDS% seconds unless someone declares war."
+AGS_ALLIED_VICTORY_LOC_COUNTDOWN = "$e2e7732864ce42a29a998db3e3565d40:397"
+-- "Allied victory cancelled. The fight continues!"
+AGS_ALLIED_VICTORY_LOC_CANCELLED = "$e2e7732864ce42a29a998db3e3565d40:398"
+
+AGS_ALLIED_VICTORY_STATE = {
+	is_playing = false,		-- Checks only start once the match is running.
+	is_running = false,		-- Countdown in progress.
+	remaining = 0,			-- Seconds left on the countdown.
+	presentation = nil,		-- Victory presentation to use when the countdown ends.
+	reason = nil,			-- Win reason to use when the countdown ends.
+	objective = nil,		-- Objective popup to use when the countdown ends.
+}
+
+---------------------------------------------------------------------------------------------------
+-- Delegates:
+---------------------------------------------------------------------------------------------------
+
+Core_RegisterModule(AGS_ALLIED_VICTORY_MODULE)
+
+function AGS_AlliedVictory_OnPlay()
+	AGS_Print("AGS_AlliedVictory_OnPlay")
+	AGS_ALLIED_VICTORY_STATE.is_playing = true
+end
+-- Relations changed via diplomacy: survivors might have just made peace (or war).
+-- Note: there is no engine event for relation changes, diplomacy calls this delegate manually.
+function AGS_AlliedVictory_OnRelationshipChanged(observer_id, target_id)
+	if not AGS_ALLIED_VICTORY_STATE.is_playing or AGS_ALLIED_VICTORY_STATE.is_running then
+		-- A running countdown re-checks itself every second.
+		return
+	end
+	AGS_Conditions_CheckVictory(true, AGS_Presentations_Victory, AGS_WR_ANNIHILATION, nil)
+end
+
+function AGS_AlliedVictory_OnGameOver()
+	AGS_Print("AGS_AlliedVictory_OnGameOver")
+	AGS_ALLIED_VICTORY_STATE.is_playing = false
+	AGS_AlliedVictory_Stop()
+end
+
+---------------------------------------------------------------------------------------------------
+-- Functions:
+---------------------------------------------------------------------------------------------------
+-- Starts the countdown. Calling it while a countdown is already running does nothing.
+function AGS_AlliedVictory_Start(presentation_function, reason, opt_objective)
+	if AGS_ALLIED_VICTORY_STATE.is_running then
+		return
+	end
+	AGS_Print("AGS_AlliedVictory_Start")
+	AGS_ALLIED_VICTORY_STATE.is_running = true
+	AGS_ALLIED_VICTORY_STATE.remaining = AGS_ALLIED_VICTORY_DURATION
+	AGS_ALLIED_VICTORY_STATE.presentation = presentation_function
+	AGS_ALLIED_VICTORY_STATE.reason = reason
+	AGS_ALLIED_VICTORY_STATE.objective = opt_objective
+
+	AGS_AlliedVictory_Notify(Loc_FormatText(AGS_ALLIED_VICTORY_LOC_COUNTDOWN, AGS_ALLIED_VICTORY_DURATION))
+	Rule_AddInterval(AGS_AlliedVictory_Tick, 1)
+end
+
+function AGS_AlliedVictory_Stop()
+	AGS_ALLIED_VICTORY_STATE.is_running = false
+	if Rule_Exists(AGS_AlliedVictory_Tick) then
+		Rule_Remove(AGS_AlliedVictory_Tick)
+	end
+end
+
+-- Runs once per second while the countdown is active.
+function AGS_AlliedVictory_Tick()
+	local state = AGS_ALLIED_VICTORY_STATE
+	-- Someone declared war (or relations otherwise changed): the alliance no longer holds.
+	local winners = AGS_Teams_DoesWinnerGroupExists()
+	if winners == nil then
+		AGS_Print("AGS_AlliedVictory_Tick - cancelled")
+		AGS_AlliedVictory_Stop()
+		AGS_AlliedVictory_Notify(Loc_FormatText(AGS_ALLIED_VICTORY_LOC_CANCELLED))
+		return
+	end
+
+	state.remaining = state.remaining - 1
+	if state.remaining <= 0 then
+		AGS_Print("AGS_AlliedVictory_Tick - victory")
+		AGS_AlliedVictory_Stop()
+		AGS_Conditions_DeclareWinners(winners, state.presentation, state.reason, state.objective)
+		return
+	end
+
+	for _, warning in ipairs(AGS_ALLIED_VICTORY_WARNINGS) do
+		if state.remaining == warning then
+			AGS_AlliedVictory_Notify(Loc_FormatText(AGS_ALLIED_VICTORY_LOC_COUNTDOWN, state.remaining))
+		end
+	end
+end
+
+-- Shows a high priority message to the local player (UI only, safe for multiplayer sync).
+function AGS_AlliedVictory_Notify(text)
+	if AGS_GS_LOCAL_PLAYER == nil or AGS_GS_LOCAL_PLAYER.isEliminated then
+		return
+	end
+	AGS_Notifications_CreateTextCue(AGS_NOTIFICATIONS_CORE, AGS_NP_MAX, text, nil, nil)
+end

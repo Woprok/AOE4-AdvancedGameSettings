@@ -77,9 +77,12 @@ function Diplomacy_ChangeRelationNtw(playerID, data)
 		Player_SetRelationship(playerID, targetPlayer.id, relation)
 
 		Core_CallDelegateFunctions("OnRelationshipChanged", playerID, targetPlayer.id)		-- HACK: Player_SetRelationship() needs to trigger a global event (GE_RelationChanged)
-		
-		if not Player_IsHuman(playerID) or not Player_IsHuman(targetPlayer.id) then -- HACK: Force AI to change relation (AI will still be dumb and not understand what to do)
-			Player_SetRelationship(targetPlayer.id, playerID, relation)			
+
+		-- Declaring war is mutual: the target immediately becomes hostile too.
+		-- Alliances still need both players to choose Ally, except with AI which always mirrors.
+		-- (AI cannot make diplomacy decisions on its own.)
+		if relation == R_ENEMY or not Player_IsHuman(playerID) or not Player_IsHuman(targetPlayer.id) then
+			Player_SetRelationship(targetPlayer.id, playerID, relation)
 		end
 		Core_CallDelegateFunctions("OnRelationshipChanged", targetPlayer.id, playerID)		-- HACK: Player_SetRelationship() needs to trigger a global event (GE_RelationChanged)
 	end

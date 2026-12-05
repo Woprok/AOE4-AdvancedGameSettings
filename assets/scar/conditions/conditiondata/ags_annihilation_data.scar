@@ -10,7 +10,7 @@
 AGS_OBJECTIVES_ANNIHILATION = {
 	reason = AGS_WR_ANNIHILATION,
 	-- "Annihilate everything."
-	title = "$64c5019a145c4e4da448dbd3adeea61e:259", 
+	title = "$e2e7732864ce42a29a998db3e3565d40:259", 
 	description = Loc_Empty(),
 	icon = "icons\\objectives\\objectives_generic",
 	data_template = DT_PRIMARY_DEFAULT,

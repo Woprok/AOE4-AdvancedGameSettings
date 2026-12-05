@@ -82,18 +82,12 @@ function AGS_Diplomacy_LateInitializations()
 		Diplomacy_ToggleDiplomacyUI()
 		Rule_AddOneShot(Diplomacy_ToggleDiplomacyUI)
 	end
-	
-	if AGS_GLOBAL_SETTINGS.TeamVictory ~= AGS_GS_TEAM_VICTORY_STANDARD then
-		Diplomacy_AllPlayer_DestroyTeams()
-	end	
+	-- Lobby teams are kept as the starting relations. Players change them during the match.
 end
 
 function AGS_Diplomacy_PresetFinalize()
 	AGS_Print("AGS_Diplomacy_PresetFinalize")
 	Diplomacy_OverrideAllPlayerDiplomacySettings(AGS_GLOBAL_SETTINGS.Tributes, AGS_GLOBAL_SETTINGS.Relations)
-	if AGS_GLOBAL_SETTINGS.TeamVictory ~= AGS_GS_TEAM_VICTORY_STANDARD then
-		Diplomacy_AllPlayer_DestroyTeamsFinalize()
-	end	
 end
 
 function AGS_Diplomacy_OnGameOver()
@@ -224,7 +218,7 @@ function AGS_Diplomacy_Create(relations)
 			players = {},
 			increment = 100,						-- Amount by which one button click increments/decrements tribute
 			IsMultiPage = false,
-			headerRelations = Loc_FormatText("$64c5019a145c4e4da448dbd3adeea61e:234"),
+			headerRelations = Loc_FormatText("$e2e7732864ce42a29a998db3e3565d40:234"),
 		},
 		cue = {							-- Event cue template (shown when player changes relationship or receives tribute) 
 			lifetime = 10.0,
@@ -262,9 +256,8 @@ function AGS_Diplomacy_Create(relations)
 			{ resource_type = RT_Stone,image = "pack://application:,,,/WPFGUI;component/icons/resources/resource_stone_icon.png", help = 11164970},
 		},
 		relations = {
-			{ relation_type = R_ALLY, image = "pack://application:,,,/WPFGUI;component/icons/common/orders/rally.png", help = "$64c5019a145c4e4da448dbd3adeea61e:239", title = "$64c5019a145c4e4da448dbd3adeea61e:235" },
-			{ relation_type = R_NEUTRAL, image = "pack://application:,,,/WPFGUI;component/icons/races/common/buildings/market.png", help = "$64c5019a145c4e4da448dbd3adeea61e:240", title = "$64c5019a145c4e4da448dbd3adeea61e:236" },
-			{ relation_type = R_ENEMY, image = "pack://application:,,,/WPFGUI;component/icons/races/common/buildings/barracks.png", help = "$64c5019a145c4e4da448dbd3adeea61e:241", title = "$64c5019a145c4e4da448dbd3adeea61e:237" },
+			{ relation_type = R_ALLY, image = "pack://application:,,,/WPFGUI;component/icons/common/orders/rally.png", help = "$e2e7732864ce42a29a998db3e3565d40:239", title = "$e2e7732864ce42a29a998db3e3565d40:235" },
+			{ relation_type = R_ENEMY, image = "pack://application:,,,/WPFGUI;component/icons/races/common/buildings/barracks.png", help = "$e2e7732864ce42a29a998db3e3565d40:241", title = "$e2e7732864ce42a29a998db3e3565d40:237" },
 		},
 		age = {						-- Loc_string lookup table (indexed by age)
 			Loc_GetString(11180928),					-- I
@@ -274,91 +267,6 @@ function AGS_Diplomacy_Create(relations)
 		},
 	}
 	Diplomacy_CreateDataContext()
-end
-
-function Diplomacy_AllPlayer_SaveAndChangeToFriends()
-	-- Observer and then all Targets
-	for _, observer_player in pairs(PLAYERS) do				
-		-- Create default empty array for old relations
-		observer_player.saved_relations = { }
-		for _, target_player in pairs(PLAYERS) do	
-			--  Ignore self
-			if target_player.index ~= observer_player.index then 
-				-- Create backup
-				table.insert(observer_player.saved_relations, {
-					target_player_id = target_player.id,
-					old_relation = Player_ObserveRelationship(observer_player.id, target_player.id)
-				})
-				
-				-- Set new relations
-				if Player_ObserveRelationship(observer_player.id, target_player.id) ~= R_ALLY then 
-					Player_SetRelationship(observer_player.id, target_player.id, R_ALLY)
-				end
-			end
-		end		
-	end	
-	Core_CallDelegateFunctions("DiplomacyForcedAction")
-end
-
-function Diplomacy_AllPlayer_LoadFromSave()
-	-- Observer and then all Targets
-	for _, observer_player in pairs(PLAYERS) do								
-		-- We can just walkthrough saved data
-		for _, backup_relation in pairs(observer_player.saved_relations) do			
-	
-			-- Set old relations
-			if Player_ObserveRelationship(observer_player.id, backup_relation.target_player_id) ~= backup_relation.old_relation then 
-				Player_SetRelationship(observer_player.id, backup_relation.target_player_id, backup_relation.old_relation)
-			end
-		end			
-		-- finish load
-		observer_player.saved_relations = { }	
-	end	
-	Core_CallDelegateFunctions("DiplomacyForcedAction")
-end
-
--- Update team from player (PLAYERS) to local copy of context_player
--- should be useless as all players now have team defined in AGS_Teams and that value is correct
-function Diplomacy_UpdateTeam(context_player, tmp_i)
-	context_player.team = {
-		number = tmp_i,
-		-- everyone is always member of a team and we dont care anymore as we cant get proper team id
-		name = "-", 
-		--name = Diplomacy_FormatTeamNumber(tmp_i), 
-	}
-end
-
--- Call before anything related to Save&Load is done
-function Diplomacy_AllPlayer_DestroyTeams()
-		-- destroy vision relations as teams no longer exists but original vision might be provided
-	for _, player in pairs(PLAYERS) do	
-		for _, other_player in pairs(PLAYERS) do
-			if player.id ~= other_player.id then
-				Player_SetRelationship(player.id, other_player.id, R_ENEMY)
-			end
-		end
-	end	
-	
-	for _, context_player in pairs(_diplomacy.data_context.players) do				
-		local player = Core_GetPlayersTableEntryFromIndex(context_player.player_index)			
-		--Diplomacy_UpdateTeam(context_player, player.AGS_Team.index)
-	end	
-			
-	Diplomacy_UpdateRelationContext()
-	Diplomacy_UpdateDataContext()
-end
-
-
-function Diplomacy_AllPlayer_DestroyTeamsFinalize()
-	-- destroy vision relations as teams no longer exists but original vision might be provided
-	for _, player in pairs(PLAYERS) do		
-		for _, other_player in pairs(PLAYERS) do
-			if player.id ~= other_player.id then
-				Core_CallDelegateFunctions("OnRelationshipChanged", player.id, other_player.id)
-			end
-		end
-	end	
-	Core_CallDelegateFunctions("DiplomacyForcedAction")
 end
 
 function Diplomacy_UpdateRelationContext()

@@ -17,8 +17,10 @@ import("coreconditions/ags_conditions_presentations.scar")
 -- Functions:
 ---------------------------------------------------------------------------------------------------
 
--- Returns true if victory was achieved otherwise false. (Victory await is pointless...)
+-- Returns true if victory was achieved otherwise false.
 -- If victory was achieved it will set presentation for all winners.
+-- If several allied players survive, an allied victory countdown starts instead and false is returned:
+-- the match only ends if nobody declares war before it finishes (see ags_allied_victory.scar).
 function AGS_Conditions_CheckVictory(is_allowed_to_check, presentation_function, reason, opt_objective)
 	if not is_allowed_to_check then
 		return false
@@ -28,6 +30,16 @@ function AGS_Conditions_CheckVictory(is_allowed_to_check, presentation_function,
 	if winners == nil then
 		return false
 	end
+	-- More than one survivor: give them the chance to turn on each other.
+	if #winners > 1 then
+		AGS_AlliedVictory_Start(presentation_function, reason, opt_objective)
+		return false
+	end
+	AGS_Conditions_DeclareWinners(winners, presentation_function, reason, opt_objective)
+	return true
+end
+-- Sets every player in winners as victorious and ends the match.
+function AGS_Conditions_DeclareWinners(winners, presentation_function, reason, opt_objective)
 	-- Resolve all winners.
 	for _, winner in pairs(winners) do 
 		AGS_SetPlayerVictorious(winner.id, presentation_function, reason, opt_objective)
