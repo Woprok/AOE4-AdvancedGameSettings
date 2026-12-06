@@ -1,0 +1,21 @@
+---------------------------------------------------------------------------------------------------
+-- Simple Diplomacy: entry script of the game mode (set in winconditions/ags_game_mode.rdo).
+--
+-- The mode is the game's own Standard mode plus diplomacy:
+--   1. import Relic's standard_mode.scar. That brings every Relic system, kept up to date by the
+--      game: win conditions (Annihilation, Conquest, Religious, Wonder, Regicide, Elimination,
+--      Surrender), the Diplomacy (tribute) panel, score, event cues and so on.
+--   2. import our files. They are loaded after Relic's, so a function they define with the same
+--      name as a Relic function replaces Relic's version. That is how we add relation changes
+--      to the Diplomacy panel and the allied victory countdown.
+--
+-- Lobby options read by Relic's StandardMode_OnGameSetup (see the .rdo):
+--   section_inner_win_conditions.option_win_condition_conquest / _religious / _wonder / _regicide
+--   section_diplomacy.option_diplomacy_tribute
+---------------------------------------------------------------------------------------------------
+
+import("gamemodes/standard_mode.scar")
+
+import("simplediplomacy/sd_relations.scar")
+import("simplediplomacy/sd_victory.scar")
+import("simplediplomacy/sd_diplomacy_ui.scar")

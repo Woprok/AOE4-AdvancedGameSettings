@@ -1,40 +1,48 @@
 # AOE4 Simple Diplomacy
 
-A game mode for Age of Empires IV that adds in-game diplomacy. Players can change their relations and send tributes during a match.
+A game mode for Age of Empires IV: the Standard mode plus in-game diplomacy. Players can make and break alliances and send tributes during a match.
 
 It's built for this kind of game: a group of friends teams up against the AI, then turns on each other at the end to decide the winner.
 
 ## Features
 
+* **Standard mode underneath.** The mode loads the game's own Standard mode, so every Standard victory condition works and stays up to date with game patches. In the lobby you can turn on **Conquest** (Landmarks), **Religious** (Sacred Sites), **Wonder** and **Regicide**. Annihilation, Surrender and leaving the game always apply.
 * **Relations.** In the Diplomacy panel, set any player to **Ally** or **Enemy**.
-  * Declaring war is mutual. The other player becomes hostile to you right away.
-  * An alliance only forms when both players choose Ally. AI players always mirror your choice.
-* **Tributes.** Send food, wood, gold and stone to other players. You need a Market, there is a 30% tax, and you can't send tributes to enemies.
-* **Shared vision.** Mutual allies share line of sight. You lose it as soon as the alliance breaks.
+  * Declaring war is immediate and mutual.
+  * An alliance starts only when both players choose Ally. Choosing Ally sends an offer; the other player gets a message and accepts by choosing Ally too. Computer players accept at once.
+  * Choosing Enemy towards someone you are not allied with withdraws your offer, or declines theirs.
+  * A gold frame in the panel marks a pending offer, and the tooltips show the current stance.
+* **Tributes.** Relic's tribute system (Age II and a Market, 30% tax, no tributes to enemies). Can be turned off in the lobby.
+* **Shared vision.** Allies share line of sight. It stops as soon as the alliance breaks.
 * **Starting teams.** The teams set in the lobby are the starting relations.
-* **Victory.** Destroy all enemy units and buildings (annihilation). Surrendering or leaving also eliminates a player.
-* **Allied victory countdown.** When every surviving player is mutually allied, a 60 second countdown starts:
+* **Allied victory countdown.** When every surviving player is allied to every other survivor (after Annihilation, Conquest, Regicide, a surrender or a player leaving), a 60 second countdown starts:
   * If anyone declares war before it ends, the countdown is cancelled and the game continues.
-  * If nobody does, all surviving allies share the victory.
+  * If nobody does, all survivors share the victory.
+  * Wonder and Religious victories are not delayed: the holder and their allies win at once, as in the Standard mode.
 
 ## Project layout
 
 | Path | What it is |
 |---|---|
 | `Simple Diplomacy.aoe4mod` | Mod project file. Open it in the AoE4 Content Editor. |
-| `assets/scar/winconditions/*.rdo` | Game mode definition: lobby options and entry script. Edited in the Content Editor. |
-| `assets/scar/gamemodes/ags_standard.scar` | Entry script. It imports `ags_cardinal.scar`. |
-| `assets/scar/ags_cardinal.scar` | Imports every module and dispatches game lifecycle events to them. |
-| `assets/scar/ags_global_settings.scar` | All settings, plus reading lobby options. |
-| `assets/scar/diplomacy/` | Diplomacy panel UI, relation changes, tributes. |
-| `assets/scar/conditions/` | Win and loss conditions (surrender, elimination, annihilation, allied victory countdown). |
-| `assets/scar/coreconditions/` | Shared helpers for victory and defeat, objectives and notifications. |
-| `assets/scar/helpers/` | Blueprints, utility functions and team tracking. |
+| `assets/scar/winconditions/ags_game_mode.rdo` | Game mode definition: lobby options and entry script. Edited in the Content Editor (or as XML). |
+| `assets/scar/gamemodes/simple_diplomacy.scar` | Entry script. Imports Relic's `gamemodes/standard_mode.scar`, then our files. |
+| `assets/scar/simplediplomacy/sd_relations.scar` | Ally / Enemy changes, alliance offers, notifications, shared vision. |
+| `assets/scar/simplediplomacy/sd_victory.scar` | Allied victory countdown. Replaces Relic's victory checks. |
+| `assets/scar/simplediplomacy/sd_diplomacy_ui.scar` | Adds the Relations column to Relic's Diplomacy panel. |
 | `assets/locdb/` | Localized UI text. The English source is `Simple Diplomacy_en.csv`. |
 
-### How modules work
+### How it works
 
-Each `.scar` module calls `Core_RegisterModule("Name")`. The engine then calls any global function named `Name_<Event>` when that event happens, for example `AGS_Diplomacy_OnGameOver`. See the bottom of `ags_cardinal.scar` for the list of events.
+Relic's scripts are not copied into the mod. `simple_diplomacy.scar` imports Relic's Standard mode from the game files, then imports our scripts. Lua uses the last definition of a function name, so a function in our scripts with the same name as a Relic function replaces it. We replace only a few:
+
+* `Annihilation_CheckVictory`, `Conquest_CheckVictory`, `Regicide_CheckWinner`, `Elimination_CheckVictory`, `Surrender_CheckVictory`: they now start the countdown instead of ending the match.
+* `Diplomacy_CreateDataContext`, `Diplomacy_UpdateDataContext`, `Diplomacy_CreateUI`: they add the Relations column. The original versions are kept as `SD_Relic_*` and still run.
+* `Diplomacy_ChangeRelation`, `Diplomacy_ChangeRelationNtw`: the Ally / Enemy buttons. Relic still has these hooks but its own panel no longer shows the buttons.
+
+Each script module calls `Core_RegisterModule("Name")`. Relic's core then calls any global function named `Name_<Event>`, for example `SimpleDiplomacy_OnGameOver`.
+
+After a game patch, check that the replaced functions still exist in the game's `scar/winconditions/*.scar` and `scar/gameplay/diplomacy.scar` with the same names.
 
 ## Debugging
 
@@ -42,4 +50,4 @@ Script errors are written to `C:\Users\<you>\Documents\My Games\Age of Empires I
 
 ## Credits and license
 
-This mod is a stripped-down fork of [Advanced Game Settings](https://github.com/Woprok/AOE4-AdvancedGameSettings) by Woprok (Zlatý Bludišťak), which builds on Relic's game mode scripts. It is licensed under GPLv3 (see `LICENSE.md`), like the original.
+This mod started as a fork of [Advanced Game Settings](https://github.com/Woprok/AOE4-AdvancedGameSettings) by Woprok (Zlatý Bludišťak), which builds on Relic's game mode scripts. The Diplomacy panel layout with the Relations column and some lobby option definitions come from it. It is licensed under GPLv3 (see `LICENSE.md`), like the original.

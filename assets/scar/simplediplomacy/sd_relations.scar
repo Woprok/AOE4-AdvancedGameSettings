@@ -1,0 +1,190 @@
+---------------------------------------------------------------------------------------------------
+-- Simple Diplomacy: relations between players.
+--
+-- Rules:
+--   * Lobby teams are the starting relations.
+--   * Declaring war is immediate and mutual.
+--   * An alliance needs both players: choosing Ally sends an offer, and the alliance starts when
+--     the other player chooses Ally too. Computer players accept at once.
+--   * Choosing Enemy towards someone you are not allied with withdraws or declines an offer.
+--
+-- In the game engine, relations are therefore always symmetric (both Ally or both Enemy). This
+-- matters because Relic's win conditions treat "observes the winner as an ally" as "shares the
+-- victory": a one-sided alliance would let a player join someone else's Wonder victory.
+--
+-- Multiplayer: a button click only sends a network event (Diplomacy_ChangeRelation). The change
+-- itself happens in Diplomacy_ChangeRelationNtw, which runs on every computer in the same order,
+-- so all computers stay in sync. Code that only shows UI checks the local player.
+---------------------------------------------------------------------------------------------------
+
+SD_LOC_PREFIX = "$e2e7732864ce42a29a998db3e3565d40:"
+
+-- Values sent by the relation buttons (kept from the original mod).
+SD_CHOICE_ENEMY = 1
+SD_CHOICE_ALLY = 2
+
+-- Text (Simple Diplomacy_en.csv).
+SD_LOC_OFFER_RECEIVED = SD_LOC_PREFIX .. "399"	-- "%1PLAYER_NAME% offers you an alliance. Choose Ally in the Diplomacy panel to accept."
+SD_LOC_OFFER_SENT = SD_LOC_PREFIX .. "400"		-- "You offered an alliance to %1PLAYER_NAME%."
+SD_LOC_OFFER_DECLINED = SD_LOC_PREFIX .. "401"	-- "%1PLAYER_NAME% declined your alliance offer."
+SD_LOC_OFFER_WITHDRAWN = SD_LOC_PREFIX .. "402"	-- "%1PLAYER_NAME% withdrew their alliance offer."
+SD_LOC_WAR_DECLARED = SD_LOC_PREFIX .. "403"	-- "%1PLAYER_NAME% declared war on %2PLAYER_NAME%!"
+SD_LOC_ALLIANCE_FORMED = SD_LOC_PREFIX .. "404"	-- "%1PLAYER_NAME% and %2PLAYER_NAME% are now allies."
+
+SD_RELATIONS = {
+	-- offers[from_id][to_id] = true while "from" has offered an alliance that "to" has not answered.
+	offers = {},
+}
+
+---------------------------------------------------------------------------------------------------
+-- Network:
+---------------------------------------------------------------------------------------------------
+
+-- UI command of the Ally / Enemy buttons. parameter is "<target player index>,<choice>".
+-- Relic's Diplomacy_OnInit already registers the Diplomacy_ChangeRelationNtw network event.
+function Diplomacy_ChangeRelation(parameter)
+	Network_CallEvent("Diplomacy_ChangeRelationNtw", parameter)
+end
+
+-- Runs on every computer when any player clicks Ally or Enemy.
+function Diplomacy_ChangeRelationNtw(player_id, data)
+	local sender = Core_GetPlayersTableEntry(player_id)
+	if sender == nil or sender.isEliminated or type(data) ~= "string" then
+		return
+	end
+	local parts = string.split(data)
+	local target_index = tonumber(parts[1])
+	local choice = tonumber(parts[2])
+	if target_index == nil or choice == nil then
+		return
+	end
+	local target = Core_GetPlayersTableEntryFromIndex(target_index)
+	if target == nil or target == sender or target.isEliminated then
+		return
+	end
+
+	if choice == SD_CHOICE_ALLY then
+		SD_Relations_ChooseAlly(sender, target)
+	elseif choice == SD_CHOICE_ENEMY then
+		SD_Relations_ChooseEnemy(sender, target)
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Functions:
+---------------------------------------------------------------------------------------------------
+
+function SD_Relations_ChooseAlly(sender, target)
+	if SD_IsAllied(sender.id, target.id) or SD_HasOffered(sender.id, target.id) then
+		return
+	end
+	if SD_HasOffered(target.id, sender.id) or not Player_IsHuman(target.id) then
+		SD_Relations_MakeAlliance(sender, target)
+		return
+	end
+	SD_SetOffer(sender.id, target.id, true)
+	SD_Notify(target, Loc_FormatText(SD_LOC_OFFER_RECEIVED, Player_GetDisplayName(sender.id)), true)
+	SD_Notify(sender, Loc_FormatText(SD_LOC_OFFER_SENT, Player_GetDisplayName(target.id)), false)
+	Diplomacy_UpdateDataContext()
+end
+
+function SD_Relations_ChooseEnemy(sender, target)
+	if SD_IsAllied(sender.id, target.id) then
+		SD_Relations_MakeWar(sender, target)
+		return
+	end
+	-- Not allied: Enemy withdraws our offer and/or declines theirs.
+	if SD_HasOffered(sender.id, target.id) then
+		SD_SetOffer(sender.id, target.id, false)
+		SD_Notify(target, Loc_FormatText(SD_LOC_OFFER_WITHDRAWN, Player_GetDisplayName(sender.id)), false)
+	end
+	if SD_HasOffered(target.id, sender.id) then
+		SD_SetOffer(target.id, sender.id, false)
+		SD_Notify(target, Loc_FormatText(SD_LOC_OFFER_DECLINED, Player_GetDisplayName(sender.id)), false)
+	end
+	Diplomacy_UpdateDataContext()
+end
+
+function SD_Relations_MakeAlliance(a, b)
+	SD_SetOffer(a.id, b.id, false)
+	SD_SetOffer(b.id, a.id, false)
+	Player_SetRelationship(a.id, b.id, R_ALLY)
+	Player_SetRelationship(b.id, a.id, R_ALLY)
+	World_EnableSharedLineOfSight(a.id, b.id, true)
+	World_EnableSharedLineOfSight(b.id, a.id, true)
+	SD_NotifyAll(Loc_FormatText(SD_LOC_ALLIANCE_FORMED, Player_GetDisplayName(a.id), Player_GetDisplayName(b.id)), false)
+	SD_Relations_AfterChange(a, b)
+end
+
+function SD_Relations_MakeWar(attacker, target)
+	SD_SetOffer(attacker.id, target.id, false)
+	SD_SetOffer(target.id, attacker.id, false)
+	Player_SetRelationship(attacker.id, target.id, R_ENEMY)
+	Player_SetRelationship(target.id, attacker.id, R_ENEMY)
+	World_EnableSharedLineOfSight(attacker.id, target.id, false)
+	World_EnableSharedLineOfSight(target.id, attacker.id, false)
+	SD_NotifyAll(Loc_FormatText(SD_LOC_WAR_DECLARED, Player_GetDisplayName(attacker.id), Player_GetDisplayName(target.id)), true)
+	SD_Relations_AfterChange(attacker, target)
+end
+
+-- Tells other systems that relations changed. There is no engine event for this, so we call the
+-- OnRelationshipChanged delegate the way Relic's modules expect (Score, Vision use it).
+function SD_Relations_AfterChange(a, b)
+	Core_CallDelegateFunctions("OnRelationshipChanged", a.id, b.id)
+	Core_CallDelegateFunctions("OnRelationshipChanged", b.id, a.id)
+	Diplomacy_UpdateNameColours()
+	Diplomacy_UpdateDataContext()
+	SD_Victory_Check(nil)
+end
+
+-- Removes every offer from or to a player (used when the player is eliminated).
+function SD_Relations_ClearOffersOf(player_id)
+	SD_RELATIONS.offers[player_id] = nil
+	for _, from in pairs(SD_RELATIONS.offers) do
+		from[player_id] = nil
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Helpers:
+---------------------------------------------------------------------------------------------------
+
+function SD_IsAllied(a_id, b_id)
+	return Player_ObserveRelationship(a_id, b_id) == R_ALLY and Player_ObserveRelationship(b_id, a_id) == R_ALLY
+end
+
+function SD_HasOffered(from_id, to_id)
+	local from = SD_RELATIONS.offers[from_id]
+	return from ~= nil and from[to_id] == true
+end
+
+function SD_SetOffer(from_id, to_id, value)
+	if value then
+		if SD_RELATIONS.offers[from_id] == nil then
+			SD_RELATIONS.offers[from_id] = {}
+		end
+		SD_RELATIONS.offers[from_id][to_id] = true
+	elseif SD_RELATIONS.offers[from_id] ~= nil then
+		SD_RELATIONS.offers[from_id][to_id] = nil
+	end
+end
+
+-- Shows a message to one player, if that player is the one at this computer.
+function SD_Notify(player, text, is_important)
+	if player ~= nil and player.id == Game_GetLocalPlayer() then
+		SD_ShowCue(text, is_important)
+	end
+end
+
+-- Shows a message to everyone (including eliminated players who are still watching).
+function SD_NotifyAll(text, is_important)
+	SD_ShowCue(text, is_important)
+end
+
+function SD_ShowCue(text, is_important)
+	if is_important then
+		UI_CreateEventCue(text, Loc_Empty(), "high_priority", "icons\\event_queue_high_priority_large", "sfx_ui_event_queue_high_priority_play", ECV_Queue | ECV_Title)
+	else
+		UI_CreateEventCue(text, Loc_Empty(), "low_priority", "", "sfx_ui_tribute_received_play", ECV_Queue)
+	end
+end

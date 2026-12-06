@@ -1,0 +1,212 @@
+---------------------------------------------------------------------------------------------------
+-- Simple Diplomacy: allied victory countdown.
+--
+-- Relic's win conditions end the match as soon as a surviving player has no enemies left; that
+-- player and everyone allied to them win. We replace those checks: when every surviving player
+-- is allied to every other survivor, a countdown starts instead. If someone declares war before
+-- it ends, it is cancelled and the match goes on. Otherwise all survivors share the victory.
+--
+-- The checks we replace (Relic calls them by name after a player is defeated):
+--   Annihilation_CheckVictory, Conquest_CheckVictory, Regicide_CheckWinner,
+--   Elimination_CheckVictory, Surrender_CheckVictory.
+-- Wonder and Religious victories are unchanged: the holder and their allies win at once, as in
+-- the Standard mode. (Allies can still break the alliance before the Wonder timer runs out.)
+---------------------------------------------------------------------------------------------------
+
+SD_VICTORY_MODULE = "SimpleDiplomacy"
+-- Length of the countdown in seconds.
+SD_VICTORY_DURATION = 60
+-- Seconds remaining at which the countdown is announced again.
+SD_VICTORY_REMINDERS = { 30, 10 }
+-- "All remaining players are allied. Shared victory in %1SECONDS% seconds unless someone declares war."
+SD_LOC_COUNTDOWN = "$e2e7732864ce42a29a998db3e3565d40:397"
+-- "Allied victory cancelled. The fight continues!"
+SD_LOC_CANCELLED = "$e2e7732864ce42a29a998db3e3565d40:398"
+
+SD_VICTORY = {
+	is_playing = false,		-- True once the match has started.
+	is_over = false,		-- True once the match has ended.
+	is_running = false,		-- True while the countdown runs.
+	remaining = 0,			-- Seconds left on the countdown.
+	reason = nil,			-- Win reason of the last check (WR_*), used for the victory screen.
+}
+
+---------------------------------------------------------------------------------------------------
+-- Delegates (called by Relic's Core for the registered module):
+---------------------------------------------------------------------------------------------------
+
+Core_RegisterModule(SD_VICTORY_MODULE)
+
+function SimpleDiplomacy_Start()
+	SD_VICTORY.is_playing = true
+end
+
+function SimpleDiplomacy_OnPlayerDefeated(player, reason)
+	if player ~= nil then
+		SD_Relations_ClearOffersOf(player.id)
+	end
+end
+
+function SimpleDiplomacy_OnGameOver()
+	SD_VICTORY.is_over = true
+	SD_Victory_StopCountdown()
+end
+
+---------------------------------------------------------------------------------------------------
+-- Replacements for Relic's victory checks:
+---------------------------------------------------------------------------------------------------
+
+function Annihilation_CheckVictory()
+	SD_Victory_Check(WR_ANNIHILATION)
+end
+
+function Conquest_CheckVictory()
+	SD_Victory_Check(WR_CONQUEST)
+end
+
+function Regicide_CheckWinner()
+	SD_Victory_Check(WR_REGICIDE)
+end
+
+function Elimination_CheckVictory(eliminated_player_id)
+	SD_Victory_Check(WR_ELIMINATION)
+end
+
+function Surrender_CheckVictory(surrendering_player_id)
+	SD_Victory_Check(WR_SURRENDER)
+end
+
+---------------------------------------------------------------------------------------------------
+-- Functions:
+---------------------------------------------------------------------------------------------------
+
+-- Evaluates the match. Called after a player is defeated (reason = how) or relations change (nil).
+function SD_Victory_Check(reason)
+	if not SD_VICTORY.is_playing or SD_VICTORY.is_over then
+		return
+	end
+	if reason ~= nil then
+		SD_VICTORY.reason = reason
+	end
+
+	local survivors = SD_Victory_GetSurvivors()
+	if #survivors > 0 and SD_Victory_AreAllAllied(survivors) then
+		if #survivors == 1 then
+			SD_Victory_StopCountdown()
+			SD_Victory_Declare(survivors)
+		elseif not SD_VICTORY.is_running then
+			SD_Victory_StartCountdown()
+		end
+		return
+	end
+
+	if SD_VICTORY.is_running then
+		SD_Victory_CancelCountdown()
+	end
+	-- Nobody can win yet. If no human is left, end the match without a winner (as Relic does).
+	if reason ~= nil and not SD_Victory_IsAnyHumanAlive() then
+		Core_OnGameOver()
+		Core_WinnerlessGameOver(Annihilation_LoserPresentation, reason)
+	end
+end
+
+function SD_Victory_StartCountdown()
+	print("SD_Victory_StartCountdown")
+	SD_VICTORY.is_running = true
+	SD_VICTORY.remaining = SD_VICTORY_DURATION
+	SD_NotifyAll(Loc_FormatText(SD_LOC_COUNTDOWN, SD_VICTORY_DURATION), true)
+	Rule_AddInterval(SD_Victory_Tick, 1)
+end
+
+function SD_Victory_CancelCountdown()
+	print("SD_Victory_CancelCountdown")
+	SD_Victory_StopCountdown()
+	SD_NotifyAll(Loc_FormatText(SD_LOC_CANCELLED), true)
+end
+
+function SD_Victory_StopCountdown()
+	SD_VICTORY.is_running = false
+	if Rule_Exists(SD_Victory_Tick) then
+		Rule_Remove(SD_Victory_Tick)
+	end
+end
+
+-- Runs once per second while the countdown is running.
+function SD_Victory_Tick()
+	if not SD_VICTORY.is_running or SD_VICTORY.is_over then
+		SD_Victory_StopCountdown()
+		return
+	end
+	local survivors = SD_Victory_GetSurvivors()
+	if #survivors == 0 or not SD_Victory_AreAllAllied(survivors) then
+		SD_Victory_CancelCountdown()
+		return
+	end
+
+	SD_VICTORY.remaining = SD_VICTORY.remaining - 1
+	if SD_VICTORY.remaining <= 0 then
+		SD_Victory_StopCountdown()
+		SD_Victory_Declare(survivors)
+		return
+	end
+	for _, seconds in ipairs(SD_VICTORY_REMINDERS) do
+		if SD_VICTORY.remaining == seconds then
+			SD_NotifyAll(Loc_FormatText(SD_LOC_COUNTDOWN, seconds), true)
+		end
+	end
+end
+
+-- All winners get the victory screen, then the match ends.
+function SD_Victory_Declare(winners)
+	print("SD_Victory_Declare")
+	local reason = SD_VICTORY.reason or WR_ANNIHILATION
+	local presentation = SD_Victory_GetPresentation(reason)
+	for _, player in ipairs(winners) do
+		Core_SetPlayerVictorious(player.id, presentation, reason)
+	end
+	Core_OnGameOver()
+end
+
+-- Relic's victory screen for each win reason.
+function SD_Victory_GetPresentation(reason)
+	if reason == WR_CONQUEST then
+		return Conquest_WinnerPresentation
+	elseif reason == WR_REGICIDE then
+		return Regicide_WinnerPresentation
+	elseif reason == WR_ELIMINATION then
+		return Elimination_WinnerPresentation
+	elseif reason == WR_SURRENDER then
+		return Surrender_WinnerPresentation
+	end
+	return Annihilation_WinnerPresentation
+end
+
+function SD_Victory_GetSurvivors()
+	local survivors = {}
+	for _, player in ipairs(PLAYERS) do
+		if not player.isEliminated then
+			table.insert(survivors, player)
+		end
+	end
+	return survivors
+end
+
+function SD_Victory_AreAllAllied(players)
+	for i = 1, #players do
+		for j = i + 1, #players do
+			if not SD_IsAllied(players[i].id, players[j].id) then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+function SD_Victory_IsAnyHumanAlive()
+	for _, player in ipairs(PLAYERS) do
+		if not player.isEliminated and Player_IsHuman(player.id) then
+			return true
+		end
+	end
+	return false
+end

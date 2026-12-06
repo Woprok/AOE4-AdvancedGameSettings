@@ -1,7 +1,7 @@
 ﻿ID,Pipeline,PipelineStage,Notes,TranslationNotes,Tags,Text
 1,,,,Mod Title,,Simple Diplomacy
-2,,,,Mod Page Description,,"Adds in-game diplomacy to Age of Empires IV. Change relations (Ally / Enemy) and send tributes during a match.\n\nPlay together against the AI, then turn on each other to decide the winner. When only allies remain, a 60 second countdown starts: declare war to keep fighting, or share the victory.\n\nBased on Advanced Game Settings by Woprok (GPLv3)."
-3,,,,Mod Gamemode Description,,"Standard match with in-game diplomacy. Change relations and send tributes from the Diplomacy panel. Destroy all enemy units and buildings to win. When only allies remain, declare war within 60 seconds or share the victory."
+2,,,,Mod Page Description,,"Adds in-game diplomacy to the Standard game mode of Age of Empires IV. Make and break alliances and send tributes during a match.\n\nPlay together against the AI, then turn on each other to decide the winner. When only allies remain, a 60 second countdown starts: declare war to keep fighting, or share the victory.\n\nBased on Advanced Game Settings by Woprok (GPLv3)."
+3,,,,Mod Gamemode Description,,"Standard match with in-game diplomacy. Make and break alliances and send tributes from the Diplomacy panel. All Standard victory conditions are available. When only allies remain, declare war within 60 seconds or share the victory."
 4,,,,Option Header,,Win Conditions
 5,,,,Annihilation Option,,Annihilation
 6,,,,Annihilation Option,,"Destroy all enemies. This option is required, unless you wish for player to be never eliminated even if he loses everything."
@@ -397,3 +397,17 @@
 396,,,,KOTH,,"Provides quick way to play King of the Hill on any map.\n\nHelp, feedback, bug reports and contribution to mode can be done at:\nhttps://github.com/search?q=AOE4-AdvancedGameSettings"
 397,,,ags_allied_victory,Allied Victory,,All remaining players are allied. Shared victory in %1SECONDS% seconds unless someone declares war.
 398,,,ags_allied_victory,Allied Victory,,Allied victory cancelled. The fight continues!
+399,,,sd_relations,Diplomacy,,%1PLAYER_NAME% offers you an alliance. Choose Ally in the Diplomacy panel to accept.
+400,,,sd_relations,Diplomacy,,You offered an alliance to %1PLAYER_NAME%.
+401,,,sd_relations,Diplomacy,,%1PLAYER_NAME% declined your alliance offer.
+402,,,sd_relations,Diplomacy,,%1PLAYER_NAME% withdrew their alliance offer.
+403,,,sd_relations,Diplomacy,,%1PLAYER_NAME% declared war on %2PLAYER_NAME%!
+404,,,sd_relations,Diplomacy,,%1PLAYER_NAME% and %2PLAYER_NAME% are now allies.
+405,,,sd_relations,Diplomacy,,Offer an alliance to %1PLAYER_NAME%. It starts when they accept. Computer players accept at once.
+406,,,sd_relations,Diplomacy,,Accept the alliance offered by %1PLAYER_NAME%.
+407,,,sd_relations,Diplomacy,,Withdraw your alliance offer to %1PLAYER_NAME%.
+408,,,sd_relations,Diplomacy,,Decline the alliance offered by %1PLAYER_NAME%.
+409,,,sd_relations,Diplomacy,,You are allied with %1PLAYER_NAME%.
+410,,,sd_relations,Diplomacy,,You are at war with %1PLAYER_NAME%.
+411,,,sd_relations,Diplomacy,,At war. You offered an alliance to %1PLAYER_NAME%.
+412,,,sd_relations,Diplomacy,,At war. %1PLAYER_NAME% offers you an alliance.
