@@ -6,7 +6,8 @@
 -- is allied to every other survivor, a countdown starts instead. If someone declares war before
 -- it ends, it is cancelled and the match goes on. Otherwise all survivors share the victory.
 --
--- The checks we replace (Relic calls them by name after a player is defeated):
+-- The checks we replace (Relic calls them by name after a player is defeated; we swap them in at
+-- game setup, see SD_Victory_InstallOverrides):
 --   Annihilation_CheckVictory, Conquest_CheckVictory, Regicide_CheckWinner,
 --   Elimination_CheckVictory, Surrender_CheckVictory.
 -- Wonder and Religious victories are unchanged: the holder and their allies win at once, as in
@@ -37,6 +38,23 @@ SD_VICTORY = {
 
 Core_RegisterModule(SD_VICTORY_MODULE)
 
+-- First delegate of the match, called after every script file has been loaded. Install all our
+-- replacements for Relic functions here (see SD_Victory_InstallOverrides for why).
+function SimpleDiplomacy_OnGameSetup()
+	SD_InstallOverrides()
+end
+
+-- Loading a saved game.
+function SimpleDiplomacy_OnGameRestore()
+	SD_InstallOverrides()
+end
+
+function SD_InstallOverrides()
+	SD_Victory_InstallOverrides()
+	SD_Relations_InstallOverrides()
+	SD_UI_InstallOverrides()
+end
+
 function SimpleDiplomacy_Start()
 	SD_VICTORY.is_playing = true
 end
@@ -53,26 +71,37 @@ function SimpleDiplomacy_OnGameOver()
 end
 
 ---------------------------------------------------------------------------------------------------
--- Replacements for Relic's victory checks:
+-- Replacements for Relic's victory checks (installed by SD_Victory_InstallOverrides):
 ---------------------------------------------------------------------------------------------------
 
-function Annihilation_CheckVictory()
+-- Called from SimpleDiplomacy_OnGameSetup, when every script file has been loaded. Defining
+-- functions with Relic's names at load time is not enough: the game can load Relic's files after
+-- ours, and then Relic's versions win.
+function SD_Victory_InstallOverrides()
+	Annihilation_CheckVictory = SD_Victory_AnnihilationCheck
+	Conquest_CheckVictory = SD_Victory_ConquestCheck
+	Regicide_CheckWinner = SD_Victory_RegicideCheck
+	Elimination_CheckVictory = SD_Victory_EliminationCheck
+	Surrender_CheckVictory = SD_Victory_SurrenderCheck
+end
+
+function SD_Victory_AnnihilationCheck()
 	SD_Victory_Check(WR_ANNIHILATION)
 end
 
-function Conquest_CheckVictory()
+function SD_Victory_ConquestCheck()
 	SD_Victory_Check(WR_CONQUEST)
 end
 
-function Regicide_CheckWinner()
+function SD_Victory_RegicideCheck()
 	SD_Victory_Check(WR_REGICIDE)
 end
 
-function Elimination_CheckVictory(eliminated_player_id)
+function SD_Victory_EliminationCheck(eliminated_player_id)
 	SD_Victory_Check(WR_ELIMINATION)
 end
 
-function Surrender_CheckVictory(surrendering_player_id)
+function SD_Victory_SurrenderCheck(surrendering_player_id)
 	SD_Victory_Check(WR_SURRENDER)
 end
 

@@ -34,13 +34,17 @@ It's built for this kind of game: a group of friends teams up against the AI, th
 
 ### How it works
 
-Relic's scripts are not copied into the mod. `simple_diplomacy.scar` imports Relic's Standard mode from the game files, then imports our scripts. Lua uses the last definition of a function name, so a function in our scripts with the same name as a Relic function replaces it. We replace only a few:
+Relic's scripts are not copied into the mod. `simple_diplomacy.scar` imports Relic's Standard mode from the game files, then imports our scripts. When the match is set up (`SimpleDiplomacy_OnGameSetup`), every script file has been loaded, and we assign our functions to a few of Relic's global function names, which replaces Relic's versions.
+
+Doing it at setup matters. Simply defining a function with Relic's name in our file did not work in a test match: the game loaded Relic's files after ours, so Relic's version won. We replace only a few functions:
 
 * `Annihilation_CheckVictory`, `Conquest_CheckVictory`, `Regicide_CheckWinner`, `Elimination_CheckVictory`, `Surrender_CheckVictory`: they now start the countdown instead of ending the match.
 * `Diplomacy_CreateDataContext`, `Diplomacy_UpdateDataContext`, `Diplomacy_CreateUI`: they add the Relations column. The original versions are kept as `SD_Relic_*` and still run.
 * `Diplomacy_ChangeRelation`, `Diplomacy_ChangeRelationNtw`: the Ally / Enemy buttons. Relic still has these hooks but its own panel no longer shows the buttons.
 
 Each script module calls `Core_RegisterModule("Name")`. Relic's core then calls any global function named `Name_<Event>`, for example `SimpleDiplomacy_OnGameOver`.
+
+To replace another Relic function, write it as an `SD_...` function and assign it in the `..._InstallOverrides` function of its file.
 
 After a game patch, check that the replaced functions still exist in the game's `scar/winconditions/*.scar` and `scar/gameplay/diplomacy.scar` with the same names.
 

@@ -12,8 +12,8 @@
 -- matters because Relic's win conditions treat "observes the winner as an ally" as "shares the
 -- victory": a one-sided alliance would let a player join someone else's Wonder victory.
 --
--- Multiplayer: a button click only sends a network event (Diplomacy_ChangeRelation). The change
--- itself happens in Diplomacy_ChangeRelationNtw, which runs on every computer in the same order,
+-- Multiplayer: a button click only sends a network event (SD_Relations_ChangeRelation). The change
+-- itself happens in SD_Relations_ChangeRelationNtw, which runs on every computer in the same order,
 -- so all computers stay in sync. Code that only shows UI checks the local player.
 ---------------------------------------------------------------------------------------------------
 
@@ -40,14 +40,21 @@ SD_RELATIONS = {
 -- Network:
 ---------------------------------------------------------------------------------------------------
 
+-- Replaces Relic's Diplomacy_ChangeRelation / Diplomacy_ChangeRelationNtw. Called from
+-- SimpleDiplomacy_OnGameSetup, when every script file has been loaded (see sd_victory.scar).
+function SD_Relations_InstallOverrides()
+	Diplomacy_ChangeRelation = SD_Relations_ChangeRelation
+	Diplomacy_ChangeRelationNtw = SD_Relations_ChangeRelationNtw
+end
+
 -- UI command of the Ally / Enemy buttons. parameter is "<target player index>,<choice>".
 -- Relic's Diplomacy_OnInit already registers the Diplomacy_ChangeRelationNtw network event.
-function Diplomacy_ChangeRelation(parameter)
+function SD_Relations_ChangeRelation(parameter)
 	Network_CallEvent("Diplomacy_ChangeRelationNtw", parameter)
 end
 
 -- Runs on every computer when any player clicks Ally or Enemy.
-function Diplomacy_ChangeRelationNtw(player_id, data)
+function SD_Relations_ChangeRelationNtw(player_id, data)
 	local sender = Core_GetPlayersTableEntry(player_id)
 	if sender == nil or sender.isEliminated or type(data) ~= "string" then
 		return

@@ -3,7 +3,7 @@
 --
 -- Relic's Diplomacy panel (gameplay/diplomacy.scar, loaded by standard_mode.scar) handles
 -- tributes. We add a Relations column with Ally / Enemy buttons by replacing three of its
--- functions:
+-- functions at game setup (SD_UI_InstallOverrides):
 --   Diplomacy_CreateDataContext  - Relic's version, plus relation data for each player row.
 --   Diplomacy_UpdateDataContext  - refreshes relation data, then runs Relic's version.
 --   Diplomacy_CreateUI           - same panel layout with the extra column (from Advanced Game
@@ -31,17 +31,24 @@ SD_UI_RELATIONS = {
 	{ choice = SD_CHOICE_ENEMY, image = "pack://application:,,,/WPFGUI;component/icons/races/common/buildings/barracks.png", title = SD_LOC_ENEMY_TITLE },
 }
 
--- Save Relic's versions once (import runs a file only once, the check is just a safeguard).
-if SD_Relic_Diplomacy_CreateDataContext == nil then
-	SD_Relic_Diplomacy_CreateDataContext = Diplomacy_CreateDataContext
-	SD_Relic_Diplomacy_UpdateDataContext = Diplomacy_UpdateDataContext
-end
-
 ---------------------------------------------------------------------------------------------------
 -- Replaced Relic functions:
 ---------------------------------------------------------------------------------------------------
 
-function Diplomacy_CreateDataContext()
+-- Called from SimpleDiplomacy_OnGameSetup, when every script file has been loaded (see
+-- sd_victory.scar). Saves Relic's versions first so ours can call them. The check makes a second
+-- call (for example after loading a saved game) harmless.
+function SD_UI_InstallOverrides()
+	if Diplomacy_CreateDataContext ~= SD_UI_CreateDataContext then
+		SD_Relic_Diplomacy_CreateDataContext = Diplomacy_CreateDataContext
+		SD_Relic_Diplomacy_UpdateDataContext = Diplomacy_UpdateDataContext
+	end
+	Diplomacy_CreateDataContext = SD_UI_CreateDataContext
+	Diplomacy_UpdateDataContext = SD_UI_UpdateDataContext
+	Diplomacy_CreateUI = SD_UI_CreateUI
+end
+
+function SD_UI_CreateDataContext()
 	_diplomacy.data_context.headerRelations = Loc_FormatText(SD_LOC_HEADER_RELATIONS)
 	SD_Relic_Diplomacy_CreateDataContext()
 	for _, context_player in pairs(_diplomacy.data_context.players) do
@@ -66,7 +73,7 @@ function Diplomacy_CreateDataContext()
 	SD_UI_RefreshRelations()
 end
 
-function Diplomacy_UpdateDataContext()
+function SD_UI_UpdateDataContext()
 	if _diplomacy == nil then
 		return
 	end
@@ -143,7 +150,7 @@ function SD_UI_RefreshRelations()
 	end
 end
 
-function Diplomacy_CreateUI()
+function SD_UI_CreateUI()
 	if UI_IsXboxUI() then
 		-- The Xbox panel is Relic's and has no relation buttons.
 		DiplomacyMenus_CreateXboxTributeUI()
