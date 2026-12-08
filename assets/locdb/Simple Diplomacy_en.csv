@@ -1,6 +1,6 @@
 ﻿ID,Pipeline,PipelineStage,Notes,TranslationNotes,Tags,Text
 1,,,,Mod Title,,Simple Diplomacy
-2,,,,Mod Page Description,,"Adds in-game diplomacy to the Standard game mode of Age of Empires IV. Make and break alliances and send tributes during a match.\n\nPlay together against the AI, then turn on each other to decide the winner. When only allies remain, a 60 second countdown starts: declare war to keep fighting, or share the victory.\n\nBased on Advanced Game Settings by Woprok (GPLv3)."
+2,,,,Mod Page Description,,"Adds in-game diplomacy to the Standard game mode of Age of Empires IV. Make and break alliances and send tributes during a match.\n\nPlay together against the AI, then turn on each other to decide the winner. When only allies remain, a 60 second countdown starts: declare war to keep fighting, or share the victory.\n\nBased on the Advanced Game Settings mod (GPLv3)."
 3,,,,Mod Gamemode Description,,"Standard match with in-game diplomacy. Make and break alliances and send tributes from the Diplomacy panel. All Standard victory conditions are available. When only allies remain, declare war within 60 seconds or share the victory."
 4,,,,Option Header,,Win Conditions
 5,,,,Annihilation Option,,Annihilation

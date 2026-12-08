@@ -8,26 +8,6 @@
 			<EngineName i:nil="true" />
 			<Name>en</Name>
 		</Locale>
-		<Locale>
-			<DisplayName>Chinese (Simplified)</DisplayName>
-			<EngineName i:nil="true" />
-			<Name>zh-Hans</Name>
-		</Locale>
-		<Locale>
-			<DisplayName>Traditional Chinese</DisplayName>
-			<EngineName i:nil="true" />
-			<Name>zh-tw</Name>
-		</Locale>
-		<Locale>
-			<DisplayName>Czech</DisplayName>
-			<EngineName i:nil="true" />
-			<Name>cs</Name>
-		</Locale>
-		<Locale>
-			<DisplayName>Français</DisplayName>
-			<EngineName i:nil="true" />
-			<Name>fr</Name>
-		</Locale>
 	</Locales>
 	<Pipelines />
 	<Scans />
